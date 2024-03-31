@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+    <head>
+        <title>SPOT CONTROL</title>
+        <script src="web_client.js" type="js"></script>
+    </head>
+    <body>
+        <form action = "http://localhost:5000/data" method = "post" id='text_command'>
+            <input type="text" name="value"/>
+            <input type = "submit" value = "submit"/>
+        </form>
+        <form action="http://localhost:5000/data" method="post" id="btn_form">
+        </form>
+        <button form="btn_form" type="submit" name="rotate_left">↩</button>
+        <button form="btn_form" type="submit" name="rotate_right">↪</button>
+        <button form="btn_form" type="submit" name="walk_forward">🔼</button>
+        <button form="btn_form" type="submit" name="walk_right">▶</button>
+        <button form="btn_form" type="submit" name="walk_backwards">🔽</button>
+        <button form="btn_form" type="submit" name="walk_left">◀</button>
+        
+    </body>
+</html>
