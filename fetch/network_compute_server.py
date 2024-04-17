@@ -52,7 +52,7 @@ def rotate(degrees):
     rot_time = degrees / velocity_rot
 
     command_client.robot_command_async(RobotCommandBuilder.synchro_velocity_command(v_x=0, v_y=0, v_rot=velocity_rot), 
-        end_time_secs=time.time() + velocity_rot)
+        end_time_secs=time.time() + rot_time)
 
 def move_forward(distance):
     velocity_x = 0.5 #0.1 m/s 
@@ -68,11 +68,14 @@ def fetch(distance):
     cmd = RobotCommandBuilder.synchro_stand_command(footprint_R_body=rotate_down)
     print("heading down")
     command_client.robot_command_async(cmd)
+    time.sleep(2)
     normal_rotation = bosdyn.geometry.EulerZXY(yaw=0.0, roll=0.0, pitch=0.0)
     cmd = RobotCommandBuilder.synchro_stand_command(footprint_R_body=normal_rotation)
     print("back to normal")
     command_client.robot_command_async(cmd)
+    time.sleep(2)
     rotate(180)
+    time.sleep(10)
     move_forward(distance)
 
 
