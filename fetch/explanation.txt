@@ -1,0 +1,12 @@
+https://dev.bostondynamics.com/docs/python/fetch_tutorial/fetch4
+
+create the client there
+
+
+(get_a_tform_b) gets the position of the the object relative to the robot
+
+it returns a "math_helpers.SE3Pose"
+
+use the function .to_proto() to convert it from the "math_helpers.SE3Pose" to "geometry_pb2.SE3Pose" to later use it with the move command.
+
+maybe flatten it to SE2Pose and use function "synchro_se2_trajectory_command" to move it?
